@@ -644,6 +644,27 @@
   .latest-media video { display: block; width: 100%; aspect-ratio: 9/16; object-fit: cover; background: var(--ink); }
   .latest-media figcaption { margin-top: 8px; font-size: 0.95rem; opacity: 0.8; }
   .latest .ig-follow { margin-top: 20px; }
+
+  /* ---------- UPCOMING GIGS ---------- */
+  .gigs-list { list-style: none; border-top: 1px solid var(--rule); margin-top: 8px; }
+  .gig { display: grid; grid-template-columns: 76px 1fr; gap: 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+  .gig-date { font-family: "EB Garamond", Georgia, serif; line-height: 1; text-align: center; }
+  .gig-date .m { display: block; font-family: "Inter", sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .gig-date .d { display: block; font-size: 40px; letter-spacing: -0.02em; }
+  .gig-date .w { display: block; font-family: "Inter", sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); margin-top: 4px; }
+  .gig-venue { font-family: "EB Garamond", Georgia, serif; font-size: 22px; line-height: 1.2; margin: 0; }
+  .gig-where { color: var(--mute); font-size: 14px; margin: 2px 0 0; }
+  .gig-time { font-size: 14px; color: var(--ink); text-align: right; white-space: nowrap; margin: 0; }
+  .gig-time small { display: block; color: var(--mute); font-size: 12px; margin-top: 2px; }
+  .gigs-note { color: var(--mute); font-size: 14px; margin: 24px 0 0; }
+  .gigs-note a { color: var(--ink); border-bottom: 1px solid var(--rule); }
+  .gigs-note a:hover { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 640px) {
+    .gig { grid-template-columns: 60px 1fr; gap: 16px; }
+    .gig-time { grid-column: 2; text-align: left; margin-top: -8px; }
+    .gig-time small { display: inline; margin-left: 8px; }
+    .gig-date .d { font-size: 34px; }
+  }
 </style>
 </head>
 <body>
@@ -665,6 +686,7 @@
     </div>
     <ul class="nav-links">
       <li><a href="/">Home</a></li>
+      <li><a href="/#gigs">Upcoming gigs</a></li>
       <li><a href="/#latest">Latest gig</a></li>
       <li><a href="/#video">Video</a></li>
       <li><a href="/#photos">Photos</a></li>
@@ -723,6 +745,37 @@
     <p class="bio-text">
       Pascal Zuta is an acoustic singer and guitarist from Marin County, California. He plays solo with guitar and vocals, as a duo with a harmony singer, or as a trio with two guitars and a singer. He performs covers and originals, from Springsteen and U2 to Bob Marley, Mumford and Sons and John Mayer, at bars, wineries, corporate events, and private parties across the Bay Area. He brings his own PA or plays through the house system.
     </p>  </div>
+
+  <hr/>
+
+  <!-- UPCOMING GIGS (runs through March 2027) -->
+  <div class="section" id="gigs">
+    <span class="label">Upcoming gigs</span>
+    <h2>Come and hear it live.</h2>
+    <ul class="gigs-list">
+      <li class="gig">
+        <div class="gig-date"><span class="m">Dec</span><span class="d">18</span><span class="w">Fri</span></div>
+        <div><h3 class="gig-venue">Abbey Tavern</h3><p class="gig-where">San Francisco</p></div>
+      </li>
+      <li class="gig">
+        <div class="gig-date"><span class="m">Jan</span><span class="d">23</span><span class="w">Sat</span></div>
+        <div><h3 class="gig-venue">The Hop Grenade</h3><p class="gig-where">Concord · East Bay</p></div>
+      </li>
+      <li class="gig">
+        <div class="gig-date"><span class="m">Feb</span><span class="d">6</span><span class="w">Sat</span></div>
+        <div><h3 class="gig-venue">Retzlaff Vineyards</h3><p class="gig-where">Livermore · East Bay</p></div>
+      </li>
+      <li class="gig">
+        <div class="gig-date"><span class="m">Feb</span><span class="d">26</span><span class="w">Fri</span></div>
+        <div><h3 class="gig-venue">Little Hill Lounge</h3><p class="gig-where">El Cerrito · East Bay</p></div>
+      </li>
+      <li class="gig">
+        <div class="gig-date"><span class="m">Mar</span><span class="d">23</span><span class="w">Tue</span></div>
+        <div><h3 class="gig-venue">No Name Bar</h3><p class="gig-where">Sausalito · Marin</p></div>
+      </li>
+    </ul>
+    <p class="gigs-note">Want to book a date? <a href="#booking">Get in touch</a>.</p>
+  </div>
 
   <hr/>
 
@@ -984,7 +1037,7 @@
     }
 
     // scroll-reveal
-    var sel = '.section .label, .section h2, .section .bio-text, .track, .video-grid figure, .photo-grid img, .ig-grid a, .booking .contact, .booking .location';
+    var sel = '.section .label, .section h2, .section .bio-text, .track, .video-grid figure, .photo-grid img, .ig-grid a, .booking .contact, .booking .location, .gig';
     var items = [].slice.call(document.querySelectorAll(sel));
     if ('IntersectionObserver' in window && !reduce) {
       var io = new IntersectionObserver(function (es) {
