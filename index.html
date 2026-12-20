@@ -1055,12 +1055,12 @@
       document.querySelectorAll('.track').forEach(function (el, i) { el.style.transitionDelay = (i * 0.05) + 's'; });
     }
 
-    // Only one video plays at a time: starting one pauses the others.
-    var videos = document.querySelectorAll('video[controls]');
-    videos.forEach(function (v) {
-      v.addEventListener('play', function () {
-        videos.forEach(function (other) {
-          if (other !== v) other.pause();
+    // Only one recording or video plays at a time: starting one pauses the others.
+    var players = document.querySelectorAll('audio, video[controls]');
+    players.forEach(function (p) {
+      p.addEventListener('play', function () {
+        players.forEach(function (other) {
+          if (other !== p) other.pause();
         });
       });
     });
